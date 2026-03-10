@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Price Freeze — NEXUS TRAVEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   GLOBAL.CSS — NEXUS TRAVEL  |  ADVANCED CSS EDITION
+   ============================================================ */
+
+
+:root {
+  --bg: #03050d;
+  --bg2: #060b18;
+  --surface: rgba(255,255,255,0.032);
+  --surface-solid: #0c1428;
+  --surface2: rgba(255,255,255,0.055);
+  --glass: rgba(13, 22, 48, 0.55);
+  --glass-border: rgba(99,140,255,0.14);
+  --glass-border-hot: rgba(99,140,255,0.45);
+
+  --accent: #4f7fff;
+  --accent-dim: rgba(79,127,255,0.18);
+  --accent-glow: rgba(79,127,255,0.35);
+  --accent2: #00f5c8;
+  --accent2-dim: rgba(0,245,200,0.15);
+  --accent2-glow: rgba(0,245,200,0.3);
+  --accent3: #ff4f82;
+  --accent3-dim: rgba(255,79,130,0.15);
+  --accent3-glow: rgba(255,79,130,0.3);
+
+  --text: #dce8ff;
+  --text-muted: #5a6a9a;
+  --text-dim: #8898cc;
+
+  /* Aliases for backward compatibility */
+  --muted: #5a6a9a;
+  --border: rgba(99,140,255,0.14);
+  --surface: rgba(13, 22, 48, 0.55);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s cubic-bezier(0.34,1.56,0.64,1), height 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+#cursor-ring {
+  position: fixed;
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(0,245,200,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s cubic-bezier(0.34,1.56,0.64,1), height 0.35s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s;
+  will-change: transform;
+}
+body.cursor-hover #cursor { width: 18px; height: 18px; background: var(--accent); }
+body.cursor-hover #cursor-ring { width: 54px; height: 54px; border-color: rgba(79,127,255,0.55); }
+
+/* GRAIN TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -200%;
+  width: 400%; height: 400%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9997;
+  animation: grainShift 7s steps(9) infinite;
+}
+@keyframes grainShift {
+  0%   { transform: translate(0,0) }
+  11%  { transform: translate(-3%,-4%) }
+  22%  { transform: translate(4%,2%) }
+  33%  { transform: translate(-2%,5%) }
+  44%  { transform: translate(3%,-3%) }
+  55%  { transform: translate(-4%,4%) }
+  66%  { transform: translate(2%,-5%) }
+  77%  { transform: translate(-3%,2%) }
+  88%  { transform: translate(4%,3%) }
+  100% { transform: translate(0,0) }
+}
+
+/* AMBIENT GLOW */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(79,127,255,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(0,245,200,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 65% 5%, rgba(255,79,130,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV GLASSMORPHISM */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+  height: 68px;
+  background: rgba(3,5,13,0.65);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(3,5,13,0.9);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+/* animated bottom line */
+.nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), transparent);
+  opacity: 0.3;
+  animation: navLineFlow 5s linear infinite;
+  background-size: 200%;
+}
+@keyframes navLineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  cursor: none;
+  position: relative;
+  padding-left: 14px;
+}
+.nav-logo span { color: var(--accent2); }
+.nav-logo::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 10px var(--accent2-glow), 0 0 20px var(--accent2-glow);
+  animation: logoPulse 2.5s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100% { transform: translateY(-50%) scale(1); box-shadow: 0 0 8px var(--accent2-glow); }
+  50% { transform: translateY(-50%) scale(1.25); box-shadow: 0 0 20px var(--accent2-glow), 0 0 40px rgba(0,245,200,0.2); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  padding: 7px 17px;
+  border-radius: 8px;
+  position: relative;
+  transition: color 0.25s, background 0.25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 3px; left: 50%; right: 50%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 1px;
+  transition: left 0.35s var(--ease-out), right 0.35s var(--ease-out);
+}
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.nav-links a:hover::after,
+.nav-links a.active::after { left: 17px; right: 17px; }
+.nav-links a.active { color: var(--text); }
+
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: var(--accent2);
+  border: 1px solid rgba(0,245,200,0.3);
+  padding: 9px 24px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-cta:hover { color: #03050d; border-color: transparent; box-shadow: 0 0 24px var(--accent2-glow); }
+.nav-cta:hover::before { opacity: 1; }
+.nav-cta > * { position: relative; z-index: 1; }
+
+/* BUTTONS */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), #3a6bff);
+  color: #fff;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: none;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.25) 50%, transparent 80%);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px var(--accent-glow), 0 0 0 1px rgba(79,127,255,0.25);
+}
+.btn-primary:hover::after { left: 160%; }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  border: 1px solid var(--glass-border);
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: none;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, transform 0.3s var(--ease-spring), box-shadow 0.3s, background 0.3s;
+}
+.btn-ghost:hover {
+  border-color: rgba(0,245,200,0.5);
+  background: rgba(0,245,200,0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,245,200,0.1);
+}
+
+.btn-accent2 {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent2);
+  color: #03050d;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: none;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, filter 0.3s;
+}
+.btn-accent2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 1;
+}
+.btn-accent2:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px var(--accent2-glow);
+  filter: brightness(1.1);
+}
+
+/* GLASS CARD */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s, transform 0.35s var(--ease-spring), box-shadow 0.35s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+.card:hover {
+  border-color: var(--glass-border-hot);
+  transform: translateY(-7px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+/* INPUTS */
+.input-field {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(99,140,255,0.14);
+  border-radius: 12px;
+  padding: 13px 18px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  backdrop-filter: blur(8px);
+}
+.input-field:focus {
+  border-color: var(--accent);
+  background: rgba(79,127,255,0.05);
+  box-shadow: 0 0 0 3px rgba(79,127,255,0.1);
+}
+.input-field::placeholder { color: var(--text-muted); }
+select.input-field { appearance: none; cursor: none; }
+
+label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 44px;
+  letter-spacing: -0.01em;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: 0;
+  width: 40px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  animation: lineExpand 1s var(--ease-out) both;
+  animation-play-state: paused;
+}
+.section-title.visible::after { animation-play-state: running; }
+@keyframes lineExpand {
+  from { width: 0; }
+  to { width: 40px; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.tag-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(79,127,255,0.2); }
+.tag-green { background: var(--accent2-dim); color: var(--accent2); border: 1px solid rgba(0,245,200,0.2); }
+.tag-red { background: var(--accent3-dim); color: var(--accent3); border: 1px solid rgba(255,79,130,0.2); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  background: rgba(10,17,40,0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0,245,200,0.3);
+  color: var(--text);
+  padding: 16px 26px 16px 22px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55), 0 0 20px rgba(0,245,200,0.08);
+  z-index: 9990;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-spring);
+  pointer-events: none;
+  max-width: 340px;
+}
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 3px;
+  background: var(--accent2);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px var(--accent2-glow);
+}
+.toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+}
+
+.page-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 108px 44px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer {
+  text-align: center;
+  padding: 44px 60px;
+  position: relative;
+  z-index: 1;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.footer::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99,140,255,0.2), var(--accent2-dim), transparent);
+  margin-bottom: 36px;
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+.footer-logo span { color: var(--accent2); }
+
+/* REVEAL ON SCROLL */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* GRID BG */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,127,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,127,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 0 18px; }
+  .nav-links { display: none; }
+  .page-wrap { padding: 88px 18px 60px; }
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+}
+
+/* ============================================================
+   FREEZE.CSS — NEXUS TRAVEL  |  ADVANCED CSS
+   Features: countdown neon digits, animated progress bar,
+   glowing card borders, frosted glass form, ice theme
+   particle effect, blinking live indicator
+   ============================================================ */
+
+/* FREEZE PAGE HERO */
+.freeze-hero {
+  text-align: center;
+  margin-bottom: 56px;
+  position: relative;
+}
+.freeze-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,245,200,0.07), transparent 70%);
+  pointer-events: none;
+}
+.freeze-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.freeze-hero h1 span {
+  background: linear-gradient(135deg, var(--accent2), #00c8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 20px rgba(0,245,200,0.4));
+}
+.freeze-hero p { color: var(--text-dim); font-size: 1.05rem; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+/* HOW IT WORKS */
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 56px;
+  position: relative;
+}
+/* connecting line */
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: calc(12.5% + 18px); right: calc(12.5% + 18px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.step {
+  text-align: center;
+  padding: 26px 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s var(--ease-spring), border-color 0.3s;
+}
+.step:hover { transform: translateY(-5px); border-color: rgba(0,245,200,0.3); }
+
+.step-num {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #03050d;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 4px 16px rgba(0,245,200,0.3);
+}
+.step h4 { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; margin-bottom: 7px; }
+.step p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.55; }
+
+/* MAIN GRID */
+.freeze-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  margin-bottom: 30px;
+}
+
+/* FREEZE FORM CARD */
+.freeze-form-card {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+/* ICE CORNER DECORATION */
+.freeze-form-card::before {
+  content: '❄';
+  position: absolute;
+  top: 18px; right: 22px;
+  font-size: 4rem;
+  opacity: 0.04;
+  pointer-events: none;
+  animation: snowSpin 20s linear infinite;
+}
+@keyframes snowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.freeze-form-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.freeze-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.field { display: flex; flex-direction: column; }
+
+/* PRICING TIERS */
+.pricing-tiers {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+.tier-card {
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 16px 12px;
+  cursor: none;
+  text-align: center;
+  transition: all 0.3s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+.tier-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,245,200,0.06), rgba(79,127,255,0.06));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tier-card.selected {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 1px var(--accent2), 0 8px 28px rgba(0,245,200,0.15), 0 0 20px rgba(0,245,200,0.06) inset;
+}
+.tier-card.selected::before { opacity: 1; }
+.tier-card:hover:not(.selected) { border-color: rgba(79,127,255,0.4); transform: translateY(-3px); }
+.tier-name { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+.tier-price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent2); line-height: 1; }
+.tier-desc { font-size: 0.72rem; color: var(--text-muted); margin-top: 5px; }
+
+/* ACTIVE FREEZES PANEL */
+.active-freezes {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 36px;
+}
+.active-freezes h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.freeze-count {
+  background: linear-gradient(135deg, var(--accent3), #ff2060);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px var(--accent3-glow);
+}
+
+/* FREEZE ITEM */
+.freeze-item {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.freeze-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent2), var(--accent));
+  box-shadow: 0 0 12px var(--accent2-glow);
+}
+.freeze-item:not(.expired):hover {
+  border-color: rgba(0,245,200,0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,245,200,0.06);
+}
+
+.freeze-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.freeze-route {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.freeze-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 8px var(--accent2-glow);
+  animation: liveBlip 1.4s ease-in-out infinite;
+}
+@keyframes liveBlip {
+  0%,100% { box-shadow: 0 0 6px var(--accent2-glow); opacity: 1; }
+  50% { box-shadow: 0 0 16px var(--accent2-glow), 0 0 28px rgba(0,245,200,0.2); opacity: 0.5; }
+}
+
+.freeze-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.freeze-details strong { color: var(--text); }
+
+/* COUNTDOWN TIMER */
+.countdown-wrap {
+  background: rgba(0,0,0,0.35);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(0,245,200,0.1);
+}
+.countdown-label { font-size: 0.72rem; color: var(--text-muted); flex: 1; letter-spacing: 0.06em; text-transform: uppercase; }
+.countdown-timer {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.time-unit { text-align: center; min-width: 44px; }
+.time-val {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent2);
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(0,245,200,0.5);
+  font-variant-numeric: tabular-nums;
+  animation: digitFlip 0.08s ease when-change;
+}
+/* When below 1hr, go red */
+.time-val.urgent { color: var(--accent3); text-shadow: 0 0 14px var(--accent3-glow); }
+.time-lbl { font-size: 0.62rem; color: var(--text-muted); margin-top: 3px; letter-spacing: 0.08em; text-transform: uppercase; }
+.time-sep {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-top: -4px;
+  opacity: 0.6;
+  animation: sepBlink 1s step-end infinite;
+}
+@keyframes sepBlink {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 0.15; }
+}
+
+/* PROGRESS BAR */
+.freeze-progress {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  margin-top: 14px;
+  overflow: hidden;
+  position: relative;
+}
+.freeze-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  border-radius: 2px;
+  transition: width 1s linear;
+  position: relative;
+}
+.freeze-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 30px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5));
+  border-radius: 2px;
+  animation: progressGlow 1.5s ease-in-out infinite;
+}
+@keyframes progressGlow {
+  0%,100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ACTIONS */
+.freeze-item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.freeze-item-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: none;
+  letter-spacing: 0.04em;
+  transition: all 0.3s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+.btn-confirm {
+  background: linear-gradient(135deg, var(--accent), #3060ff);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+.btn-confirm:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--accent-glow); }
+.btn-cancel {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: var(--text-muted);
+}
+.btn-cancel:hover { border-color: var(--accent3) !important; color: var(--accent3); background: var(--accent3-dim); }
+
+.freeze-item.expired { opacity: 0.45; pointer-events: none; }
+.freeze-item.expired .status-dot { background: var(--accent3); box-shadow: none; animation: none; }
+.freeze-item.expired::before { background: var(--text-muted); box-shadow: none; }
+
+@media (max-width: 900px) {
+  .freeze-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: repeat(2,1fr); }
+  .how-steps::before { display: none; }
+  .freeze-form-grid { grid-template-columns: 1fr; }
+  .pricing-tiers { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo" onclick="window.location='../index.html'" style="cursor:pointer">NEXUS<span>TRAVEL</span></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="search.html">Book Travel</a></li>
+      <li><a href="freeze.html" class="active">Price Freeze</a></li>
+      <li><a href="ai-planner.html">AI Planner</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.location='search.html'">Book Now</button>
+  </nav>
+
+  <div class="page-wrap">
+
+    <div class="freeze-hero">
+      <h1>🔒 <span>24-Hour</span> Price Freeze</h1>
+      <p>Lock today's flight price. Decide tomorrow. Never lose a great deal again.</p>
+    </div>
+
+    <div class="how-steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">1</div>
+        <h4>Find a Flight</h4>
+        <p>Search and find your ideal flight at the best price.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">2</div>
+        <h4>Freeze the Price</h4>
+        <p>Pay a small fee to lock the price for 24–48 hours.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">3</div>
+        <h4>Decide Later</h4>
+        <p>Confirm your booking anytime before the freeze expires.</p>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-num">4</div>
+        <h4>Save Money</h4>
+        <p>If prices rise, you still pay your locked rate. Win!</p>
+      </div>
+    </div>
+
+    <div class="freeze-grid">
+      <div class="freeze-form-card">
+        <h2>🔒 Lock a Price</h2>
+        <form id="freezeForm">
+          <div class="freeze-form-grid">
+            <div class="field"><label>From</label>
+              <input id="fFrom" class="input-field" placeholder="e.g. NYC" required/>
+            </div>
+            <div class="field"><label>To</label>
+              <input id="fTo" class="input-field" placeholder="e.g. DXB" required/>
+            </div>
+            <div class="field"><label>Current Price ($)</label>
+              <input id="fPrice" type="number" class="input-field" placeholder="e.g. 420" required/>
+            </div>
+            <div class="field"><label>Airline</label>
+              <input id="fAirline" class="input-field" placeholder="e.g. NexusAir"/>
+            </div>
+            <div class="field"><label>Travel Date</label>
+              <input id="fDate" type="date" class="input-field"/>
+            </div>
+            <div class="field"><label>Passengers</label>
+              <select id="fPassengers" class="input-field">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+              </select>
+            </div>
+          </div>
+          <label>Choose Freeze Plan</label>
+          <div class="pricing-tiers" id="tierSelector"></div>
+          <div style="margin-top:24px;">
+            <button type="submit" class="btn-accent2" style="width:100%;padding:16px;">
+              🔒 Freeze This Price Now
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="active-freezes" id="activeFreezes">
+        <h2>Active Freezes <span class="freeze-count" id="freezeCount">0</span></h2>
+        <div id="activeFreezeList"></div>
+      </div>
+    </div>
+
+    <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px 28px;display:flex;gap:20px;align-items:flex-start;margin-top:8px;backdrop-filter:blur(20px);">
+      <div style="font-size:2rem;">💡</div>
+      <div>
+        <strong style="font-family:var(--font-display);font-size:1rem;">How Price Freeze Protects You</strong>
+        <p style="color:var(--text-dim);font-size:0.88rem;margin-top:6px;line-height:1.65;">
+          Flight prices can change by the minute. Our Price Freeze lets you secure today's price for a small fee. If prices rise, you pay the frozen rate. If they drop, we match the lower price.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">NEXUS<span>TRAVEL</span></div>
+    <p>© 2025 NexusTravel. Future Ready Booking System.</p>
+  </footer>
+  <script>
+/* ============================================================
+   GLOBAL.JS — NEXUS TRAVEL  |  ADVANCED EDITION
+   Custom cursor (delegated), scroll reveal, magnetic buttons,
+   particles, nav scroll state, scroll reveal observer
+   ============================================================ */
+
+// ── CUSTOM CURSOR ──
+(function initCursor() {
+  const cursor = document.createElement('div');
+  cursor.id = 'cursor';
+  const ring = document.createElement('div');
+  ring.id = 'cursor-ring';
+  document.body.appendChild(cursor);
+  document.body.appendChild(ring);
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  // Smooth lagging ring
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  // Event delegation — works on dynamically added elements too
+  const HOVER_SELECTORS = [
+    'a', 'button', '.feat-card', '.dest-card', '.flight-card',
+    '.tier-card', '.chip', '.freeze-item', '.trip-item',
+    '.stat-card', '.dash-card', '.nav-cta', '.search-tab',
+    '.currency-row', '.step', '.dest-card'
+  ].join(',');
+
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(HOVER_SELECTORS)) {
+      document.body.classList.add('cursor-hover');
+    }
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest(HOVER_SELECTORS)) {
+      document.body.classList.remove('cursor-hover');
+    }
+  });
+
+  // Hide on leave, show on enter
+  document.addEventListener('mouseleave', () => {
+    cursor.style.opacity = '0';
+    ring.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    cursor.style.opacity = '1';
+    ring.style.opacity = '1';
+  });
+})();
+
+// ── NAV SCROLL STATE ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+// ── SCROLL REVEAL ──
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+// ── SECTION TITLE LINE ANIMATION ──
+function initTitleLines() {
+  document.querySelectorAll('.section-title').forEach(el => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add('visible'); io.unobserve(el); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+}
+
+// ── HERO PARTICLES ──
+function spawnParticles(container) {
+  if (!container) return;
+  const colors = ['#4f7fff', '#00f5c8', '#ff4f82', '#7b9fff', '#00c8a8'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1.2;
+    const dur  = (4 + Math.random() * 6).toFixed(1);
+    const delay = (Math.random() * 6).toFixed(1);
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = [
+      'position:absolute',
+      'border-radius:50%',
+      `width:${size}px`,
+      `height:${size}px`,
+      `background:${color}`,
+      `left:${(Math.random() * 100).toFixed(1)}%`,
+      `top:${(40 + Math.random() * 55).toFixed(1)}%`,
+      `box-shadow:0 0 ${size * 3}px ${color}`,
+      `opacity:0`,
+      `animation:particleFly ${dur}s ${delay}s ease-in-out infinite`
+    ].join(';');
+    container.appendChild(p);
+  }
+}
+
+// ── STORAGE HELPERS ──
+const Store = {
+  get(k) {
+    try { return JSON.parse(localStorage.getItem('nt_' + k)); } catch { return null; }
+  },
+  set(k, v) {
+    try { localStorage.setItem('nt_' + k, JSON.stringify(v)); } catch {}
+  },
+  del(k) {
+    try { localStorage.removeItem('nt_' + k); } catch {}
+  }
+};
+
+// ── TOAST ──
+function showToast(msg, type) {
+  type = type || 'success';
+  let t = document.getElementById('global-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'global-toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.innerHTML = msg;
+  t.style.borderColor = type === 'error'
+    ? 'rgba(255,79,130,0.45)'
+    : 'rgba(0,245,200,0.35)';
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── FORMAT CURRENCY ──
+function formatCurrency(n, c) {
+  c = c || 'USD';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: c, minimumFractionDigits: 0
+  }).format(n);
+}
+
+// ── COUNTDOWN ──
+function getCountdown(ts) {
+  const d = Math.max(0, ts - Date.now());
+  return {
+    h: Math.floor(d / 3600000),
+    m: Math.floor((d % 3600000) / 60000),
+    s: Math.floor((d % 60000) / 1000),
+    diff: d
+  };
+}
+
+// ── ANIMATE NUMBER ──
+function animateNumber(el, from, to, dur, prefix) {
+  dur = dur || 900;
+  prefix = prefix || '';
+  const start = performance.now();
+  (function update(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(from + (to - from) * eased).toLocaleString();
+    if (p < 1) requestAnimationFrame(update);
+  })(performance.now());
+}
+
+// ── MAGNETIC BUTTONS ──
+function initMagneticButtons() {
+  document.querySelectorAll('.btn-primary, .btn-accent2, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.22;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+// ── SEARCH TABS ──
+function initSearchTabs() {
+  document.querySelectorAll('.search-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+}
+
+// ── NAV ACTIVE LINK ──
+function setNavActive() {
+  const path = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    const name = href.split('/').pop();
+    a.classList.toggle('active', name === path);
+  });
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  setNavActive();
+  initScrollReveal();
+  initTitleLines();
+  initMagneticButtons();
+  initSearchTabs();
+  spawnParticles(document.querySelector('.hero-particles'));
+});
+
+/* =====================
+   FREEZE.JS — NexusTravel
+   24-Hour Price Freeze Feature
+   ===================== */
+
+const FREEZE_DURATION_MS = 24 * 60 * 60 * 1000;
+
+const TIERS = [
+  { id: 'basic', name: 'Basic', fee: 9, label: '$9', desc: '24hr • 1 traveler' },
+  { id: 'plus', name: 'Plus', fee: 19, label: '$19', desc: '24hr • Up to 4' },
+  { id: 'elite', name: 'Elite', fee: 29, label: '$29', desc: '48hr • Unlimited' },
+];
+
+let selectedTier = 'basic';
+
+function getFreezesFromStorage() {
+  return Store.get('price_freezes') || [];
+}
+
+function saveFreezesToStorage(freezes) {
+  Store.set('price_freezes', freezes);
+}
+
+function createFreeze(data) {
+  const tier = TIERS.find(t => t.id === selectedTier);
+  const duration = selectedTier === 'elite' ? 48 * 60 * 60 * 1000 : FREEZE_DURATION_MS;
+  const freeze = {
+    id: 'FRZ' + Date.now(),
+    from: data.from,
+    to: data.to,
+    airline: data.airline || 'NexusAir',
+    price: parseFloat(data.price),
+    fee: tier.fee,
+    tier: tier.name,
+    createdAt: Date.now(),
+    expiresAt: Date.now() + duration,
+    duration,
+    passengers: parseInt(data.passengers) || 1,
+    date: data.date || 'Not specified',
+    status: 'active',
+  };
+  const freezes = getFreezesFromStorage();
+  freezes.unshift(freeze);
+  saveFreezesToStorage(freezes);
+  return freeze;
+}
+
+function cancelFreeze(id) {
+  const freezes = getFreezesFromStorage().map(f =>
+    f.id === id ? { ...f, status: 'cancelled' } : f
+  );
+  saveFreezesToStorage(freezes);
+  renderActiveFreezes();
+  showToast('❌ Freeze cancelled.');
+}
+
+function confirmFreeze(id) {
+  const freeze = getFreezesFromStorage().find(f => f.id === id);
+  if (!freeze) return;
+  if (Date.now() > freeze.expiresAt) {
+    showToast('⚠️ This freeze has expired. Please search again.', 'error');
+    return;
+  }
+  showToast('✅ Booking confirmed at frozen price $' + freeze.price + '! Proceeding to payment…');
+  const freezes = getFreezesFromStorage().map(f =>
+    f.id === id ? { ...f, status: 'confirmed' } : f
+  );
+  saveFreezesToStorage(freezes);
+  setTimeout(() => renderActiveFreezes(), 500);
+}
+
+function renderTimerHTML(expiresAt) {
+  const { h, m, s } = getCountdown(expiresAt);
+  const urgent = h < 1;
+  const cls = urgent ? 'time-val urgent' : 'time-val';
+  return `
+    <div class="time-unit"><div class="${cls}">${String(h).padStart(2,'0')}</div><div class="time-lbl">HRS</div></div>
+    <div class="time-sep">:</div>
+    <div class="time-unit"><div class="${cls}">${String(m).padStart(2,'0')}</div><div class="time-lbl">MIN</div></div>
+    <div class="time-sep">:</div>
+    <div class="time-unit"><div class="${cls}">${String(s).padStart(2,'0')}</div><div class="time-lbl">SEC</div></div>
+  `;
+}
+
+function renderActiveFreezes() {
+  const container = document.getElementById('activeFreezeList');
+  if (!container) return;
+
+  const freezes = getFreezesFromStorage().filter(f => f.status !== 'cancelled');
+  const countEl = document.getElementById('freezeCount');
+  if (countEl) countEl.textContent = freezes.filter(f => f.status === 'active').length;
+
+  if (freezes.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:40px;color:var(--text-muted);">
+        <div style="font-size:2.5rem;margin-bottom:12px;">🔒</div>
+        <p>No active freezes yet.<br/>Search for a flight and freeze its price!</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  freezes.forEach(f => {
+    const isExpired = Date.now() > f.expiresAt;
+    const isConfirmed = f.status === 'confirmed';
+    const el = document.createElement('div');
+    el.className = 'freeze-item' + (isExpired ? ' expired' : '');
+    el.id = 'freeze-' + f.id;
+
+    const statusLabel = isConfirmed ? '✅ Confirmed' : isExpired ? '⚠️ Expired' : '🟢 Active';
+    const progressPct = isExpired ? 0 : Math.max(0, ((f.expiresAt - Date.now()) / f.duration) * 100);
+    const dotStyle = isExpired
+      ? 'animation:none;background:var(--accent3);box-shadow:none'
+      : isConfirmed
+        ? 'animation:none;background:var(--accent)'
+        : '';
+
+    // Build timer HTML safely
+    let timerContent;
+    if (isExpired) {
+      timerContent = '<span style="color:var(--text-muted);font-size:0.85rem;">00:00:00</span>';
+    } else if (isConfirmed) {
+      timerContent = '<span style="color:var(--accent2);font-size:0.85rem;">✅ Paid</span>';
+    } else {
+      timerContent = renderTimerHTML(f.expiresAt);
+    }
+
+    const actionsHTML = (!isExpired && !isConfirmed) ? `
+      <div class="freeze-item-actions">
+        <button class="btn-confirm" onclick="confirmFreeze('${f.id}')">✅ Book at $${f.price}</button>
+        <button class="btn-cancel" onclick="cancelFreeze('${f.id}')">✕ Cancel</button>
+      </div>` : '';
+
+    el.innerHTML = `
+      <div class="freeze-item-header">
+        <div class="freeze-route">${f.from} → ${f.to}</div>
+        <div class="freeze-status">
+          <div class="status-dot" style="${dotStyle}"></div>
+          ${statusLabel}
+        </div>
+      </div>
+      <div class="freeze-details">
+        <span>✈ <strong>${f.airline}</strong></span>
+        <span>📅 <strong>${f.date}</strong></span>
+        <span>👤 <strong>${f.passengers} pax</strong></span>
+        <span>🎯 <strong>${f.tier}</strong></span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span style="color:var(--text-muted);font-size:0.8rem;">Frozen at</span>
+        <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent2);">$${f.price}</span>
+      </div>
+      <div class="countdown-wrap" id="cw-${f.id}">
+        <div class="countdown-label">${isExpired ? 'Freeze expired' : isConfirmed ? 'Booking confirmed!' : 'Time remaining to book'}</div>
+        <div class="countdown-timer" id="timer-${f.id}">${timerContent}</div>
+      </div>
+      <div class="freeze-progress">
+        <div class="freeze-progress-fill" id="prog-${f.id}" style="width:${progressPct}%"></div>
+      </div>
+      ${actionsHTML}
+    `;
+    container.appendChild(el);
+  });
+}
+
+function tickCountdowns() {
+  const freezes = getFreezesFromStorage().filter(f => f.status === 'active');
+  freezes.forEach(f => {
+    const timerEl = document.getElementById('timer-' + f.id);
+    const progEl = document.getElementById('prog-' + f.id);
+    if (!timerEl) return;
+    const { diff } = getCountdown(f.expiresAt);
+    if (diff <= 0) { renderActiveFreezes(); return; }
+    timerEl.innerHTML = renderTimerHTML(f.expiresAt);
+    if (progEl) {
+      const pct = (diff / f.duration) * 100;
+      progEl.style.width = pct + '%';
+      if (pct < 25) progEl.style.background = 'linear-gradient(90deg, var(--accent3), var(--accent))';
+    }
+  });
+}
+
+function renderTiers() {
+  const wrap = document.getElementById('tierSelector');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  TIERS.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'tier-card' + (t.id === selectedTier ? ' selected' : '');
+    card.id = 'tier-' + t.id;
+    card.innerHTML = `
+      <div class="tier-name">${t.name}</div>
+      <div class="tier-price">${t.label}</div>
+      <div class="tier-desc">${t.desc}</div>
+    `;
+    card.addEventListener('click', () => {
+      selectedTier = t.id;
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    });
+    wrap.appendChild(card);
+  });
+}
+
+function handleFreezeSubmit(e) {
+  e.preventDefault();
+  const from = document.getElementById('fFrom')?.value?.toUpperCase();
+  const to = document.getElementById('fTo')?.value?.toUpperCase();
+  const price = document.getElementById('fPrice')?.value;
+  const airline = document.getElementById('fAirline')?.value;
+  const date = document.getElementById('fDate')?.value;
+  const passengers = document.getElementById('fPassengers')?.value || 1;
+
+  if (!from || !to || !price) {
+    showToast('⚠️ Please fill in origin, destination and price.', 'error');
+    return;
+  }
+
+  createFreeze({ from, to, price, airline, date, passengers });
+  const hrs = selectedTier === 'elite' ? '48' : '24';
+  showToast('🔒 Price locked! ' + from + '→' + to + ' at $' + price + ' for ' + hrs + ' hours.');
+  document.getElementById('freezeForm')?.reset();
+  renderTiers();
+  renderActiveFreezes();
+  document.getElementById('activeFreezes')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTiers();
+  renderActiveFreezes();
+  setInterval(tickCountdowns, 1000);
+
+  document.getElementById('freezeForm')?.addEventListener('submit', handleFreezeSubmit);
+
+  const pending = Store.get('pending_freeze');
+  if (pending) {
+    const fFrom = document.getElementById('fFrom');
+    const fTo = document.getElementById('fTo');
+    const fPrice = document.getElementById('fPrice');
+    const fAirline = document.getElementById('fAirline');
+    if (fFrom) fFrom.value = pending.from;
+    if (fTo) fTo.value = pending.to;
+    if (fPrice) fPrice.value = pending.price;
+    if (fAirline) fAirline.value = pending.airline;
+    Store.del('pending_freeze');
+    showToast('✈ Pre-filled from your search: ' + pending.from + '→' + pending.to);
+  }
+});
+
+  </script>
+</body>
+</html>
